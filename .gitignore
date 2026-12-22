@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+android/build/
+ai/dataset/
+ai/runs/
+*.pt
+*.keystore
+secrets.h
