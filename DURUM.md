@@ -1,7 +1,7 @@
 # Durum
-Sıradaki: F00
+Sıradaki: F01
 
-- [ ] F00 Kurulum
+- [x] F00 Kurulum
 - [ ] F01 React Native iskeleti
 - [ ] F02 Ekranlar ve gezinme
 - [ ] F03 Durum ve kayıt
@@ -15,3 +15,6 @@ Sıradaki: F00
 - [ ] F11 Test ve teslim
 
 ## Notlar
+- F00: node, java, adb, python, mosquitto, git kuruldu; ANDROID_HOME/PATH ayarlı; .gitignore tamam.
+- Emülatör (AVD ParaGoz_Pixel6, ParaGoz_API30_2G) bu makinede açılmadı (RAM ~1,5 GB boş, QEMU thread takılması).
+- Karar: test için fiziksel Android telefon + USB hata ayıklama kullanılacak.
