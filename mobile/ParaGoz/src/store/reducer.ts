@@ -11,6 +11,7 @@ export type State = KaliciVeri & {
   // Canlı durum (kalıcı değil, F04'te MQTT ile güncellenecek)
   bagli: boolean;
   kolDurumu: KolDurum | null;
+  sonTanima: Tanima | null;
 };
 
 export type Action =
@@ -19,7 +20,8 @@ export type Action =
   | { type: 'GECMIS_TEMIZLE' }
   | { type: 'AYAR_GUNCELLE'; ayarlar: Partial<Ayarlar> }
   | { type: 'BAGLANTI'; bagli: boolean }
-  | { type: 'KOL_DURUMU'; kolDurumu: KolDurum | null };
+  | { type: 'KOL_DURUMU'; kolDurumu: KolDurum | null }
+  | { type: 'TANIMA'; tanima: Tanima };
 
 export const baslangicDurumu: State = {
   gecmis: [], // en yeni kayıt başta
@@ -27,6 +29,7 @@ export const baslangicDurumu: State = {
   yuklendi: false,
   bagli: false,
   kolDurumu: null,
+  sonTanima: null,
 };
 
 export function reducer(state: State, action: Action): State {
@@ -44,13 +47,15 @@ export function reducer(state: State, action: Action): State {
         gecmis: [action.kayit, ...state.gecmis].slice(0, GECMIS_LIMITI),
       };
     case 'GECMIS_TEMIZLE':
-      return { ...state, gecmis: [] };
+      return { ...state, gecmis: [], sonTanima: null };
     case 'AYAR_GUNCELLE':
       return { ...state, ayarlar: { ...state.ayarlar, ...action.ayarlar } };
     case 'BAGLANTI':
       return { ...state, bagli: action.bagli };
     case 'KOL_DURUMU':
       return { ...state, kolDurumu: action.kolDurumu };
+    case 'TANIMA':
+      return { ...state, sonTanima: action.tanima };
     default:
       return state;
   }

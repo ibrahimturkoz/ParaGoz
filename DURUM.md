@@ -1,12 +1,12 @@
 ﻿# Durum
-Sıradaki: F05
+Sıradaki: F06
 
 - [x] F00 Kurulum
 - [x] F01 React Native iskeleti
 - [x] F02 Ekranlar ve gezinme
 - [x] F03 Durum ve kayıt
 - [x] F04 Mobil MQTT
-- [ ] F05 Donanımsız uçtan uca
+- [x] F05 Donanımsız uçtan uca
 - [ ] F06 Veri toplama
 - [ ] F07 Model eğitimi
 - [ ] F08 PC servisi
@@ -30,3 +30,6 @@ Sıradaki: F05
 - F04: mqtt 5 ile src/services/mqtt.ts (baglan, aboneOl, yayinla, baglantiyiKes); polyfill gerekmedi, usesCleartextTraffic=true.
 - Store, Ayarlar'daki IP:port'a bağlanıp bagli'yi günceller; örnek geçmiş kaldırıldı. kolDurumu ve olaylar F05'te bağlanacak.
 - Fiziksel telefonda bağlantı ve yeniden bağlanma test edildi; telefon ve PC aynı Wi-Fi'de olmalı (mobil erişim noktası kullanıldı).
+- F05: Store paragoz/tanima ve paragoz/durum'u dinler; Panel değeri hemen gösterir, kayıt geçmişe aynı id ile "bitti" gelince eklenir.
+- Durdur butonu paragoz/komut'a {"islem":"dur"} yayınlar; araclar/sim.py değişmedi ve bu komuta tepki vermez.
+- Fiziksel telefonda test edildi; localhost:1883'ü Windows Mosquitto servisi tuttuğundan simülatör PC'nin IP'siyle çalıştırılmalı.

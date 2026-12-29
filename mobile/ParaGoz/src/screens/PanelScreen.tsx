@@ -1,7 +1,8 @@
 import React from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
 import {colors, spacing, touchTarget, typography} from '../theme';
-import type {KolDurum} from '../services/sozlesme';
+import {yayinla} from '../services/mqtt';
+import {KONU, type KolDurum} from '../services/sozlesme';
 import {useStore} from '../store';
 
 const KOL_ETIKETI: Record<KolDurum, string> = {
@@ -15,7 +16,7 @@ const KOL_ETIKETI: Record<KolDurum, string> = {
 export default function PanelScreen() {
   const {state} = useStore();
   const baglanti = state.bagli ? 'Bağlı' : 'Bağlı değil';
-  const sonBanknot = state.gecmis[0]?.deger;
+  const sonBanknot = (state.sonTanima ?? state.gecmis[0])?.deger;
   const kolDurumu = state.kolDurumu ? KOL_ETIKETI[state.kolDurumu] : 'Bilinmiyor';
   return (
     <View style={styles.container}>
@@ -38,7 +39,7 @@ export default function PanelScreen() {
         style={styles.stop}
         accessibilityRole="button"
         accessibilityLabel="Durdur. Kolu durdurur"
-        onPress={() => {}}>
+        onPress={() => yayinla(KONU.komut, {islem: 'dur'})}>
         <Text style={styles.stopText}>DURDUR</Text>
       </Pressable>
     </View>
