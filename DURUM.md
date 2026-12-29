@@ -1,10 +1,10 @@
 ﻿# Durum
-Sıradaki: F03
+Sıradaki: F04
 
 - [x] F00 Kurulum
 - [x] F01 React Native iskeleti
 - [x] F02 Ekranlar ve gezinme
-- [ ] F03 Durum ve kayıt
+- [x] F03 Durum ve kayıt
 - [ ] F04 Mobil MQTT
 - [ ] F05 Donanımsız uçtan uca
 - [ ] F06 Veri toplama
@@ -24,3 +24,6 @@ Sıradaki: F03
 - F02: React Navigation 7 ile Panel, Geçmiş, Ayarlar sekmeleri (src/screens) eklendi.
 - Ekranlar sahte veriyle çalışıyor; Durdur butonu ve Ayarlar alanları henüz işlevsiz.
 - Fiziksel telefonda gezinme ve TalkBack etiketleri test edildi; live region değer değişince okur.
+- F03: Context + reducer store (src/store); geçmiş (son 100) ve ayarlar AsyncStorage 3 ile kalıcı, temizleme onaylı.
+- src/store/kayit.ts içindeki geçici örnek geçmiş F04'te kaldırılmalı; bagli/kolDurumu MQTT ile güncellenecek.
+- Fiziksel telefonda kalıcılık ve temizleme test edildi; derleme: gradlew app:installDebug --no-daemon --max-workers=2.

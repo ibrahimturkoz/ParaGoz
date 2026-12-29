@@ -1,10 +1,13 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {StyleSheet, Text, TextInput, View} from 'react-native';
 import {colors, MIN_TOUCH_SIZE, spacing, typography} from '../theme';
+import {useStore} from '../store';
 
 export default function AyarlarScreen() {
-  const [ip, setIp] = useState('192.168.1.10');
-  const [port, setPort] = useState('9001');
+  const {state, dispatch} = useStore();
+  const {ip, port} = state.ayarlar;
+  const setIp = (yeni: string) => dispatch({type: 'AYAR_GUNCELLE', ayarlar: {ip: yeni}});
+  const setPort = (yeni: string) => dispatch({type: 'AYAR_GUNCELLE', ayarlar: {port: yeni}});
   return (
     <View style={styles.container}>
       <Text style={typography.body}>Sunucu IP</Text>

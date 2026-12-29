@@ -6,6 +6,7 @@ import PanelScreen from './src/screens/PanelScreen';
 import GecmisScreen from './src/screens/GecmisScreen';
 import AyarlarScreen from './src/screens/AyarlarScreen';
 import {colors} from './src/theme';
+import {StoreProvider} from './src/store';
 
 const Tab = createBottomTabNavigator();
 
@@ -45,4 +46,10 @@ function App() {
   );
 }
 
-export default App;
+export default function Root() {
+  return (
+    <StoreProvider>
+      <App />
+    </StoreProvider>
+  );
+}

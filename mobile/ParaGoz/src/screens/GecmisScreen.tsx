@@ -1,35 +1,49 @@
 import React from 'react';
-import {FlatList, StyleSheet, Text, View} from 'react-native';
-import {colors, spacing, typography} from '../theme';
+import {FlatList, Pressable, StyleSheet, Text, View} from 'react-native';
+import {colors, spacing, touchTarget, typography} from '../theme';
+import {gecmisTemizleOnayla, useStore} from '../store';
 
-// Sahte veri
-const KAYITLAR = [
-  {id: '1', deger: 50, saat: '14:02'},
-  {id: '2', deger: 20, saat: '13:58'},
-  {id: '3', deger: 100, saat: '13:40'},
-  {id: '4', deger: 5, saat: '13:15'},
-];
-const toplam = KAYITLAR.reduce((t, k) => t + k.deger, 0);
+// zaman: Unix saniyesi (docs/SOZLESME.md)
+function saatYaz(zaman: number) {
+  const t = new Date(zaman * 1000);
+  const iki = (n: number) => String(n).padStart(2, '0');
+  return `${iki(t.getHours())}:${iki(t.getMinutes())}`;
+}
 
 export default function GecmisScreen() {
+  const {state, dispatch} = useStore();
+  const {gecmis} = state;
+  const bos = gecmis.length === 0;
+  const toplam = gecmis.reduce((t, k) => t + k.deger, 0);
   return (
     <View style={styles.container}>
       <Text style={typography.title} accessibilityLabel={`Toplam tutar: ${toplam} lira`}>
         Toplam: {toplam} TL
       </Text>
       <FlatList
-        data={KAYITLAR}
-        keyExtractor={k => k.id}
+        data={gecmis}
+        keyExtractor={(k, i) => `${k.id}-${k.zaman}-${i}`}
+        ListEmptyComponent={<Text style={typography.body}>Henüz kayıt yok</Text>}
         renderItem={({item}) => (
           <View
             style={styles.row}
             accessible
-            accessibilityLabel={`${item.deger} lira, saat ${item.saat}`}>
+            accessibilityLabel={`${item.deger} lira, saat ${saatYaz(item.zaman)}`}>
             <Text style={styles.text}>{item.deger} TL</Text>
-            <Text style={styles.text}>{item.saat}</Text>
+            <Text style={styles.text}>{saatYaz(item.zaman)}</Text>
           </View>
         )}
       />
+      <Pressable
+        style={[styles.clear, bos && styles.disabled]}
+        disabled={bos}
+        accessibilityRole="button"
+        accessibilityLabel="Geçmişi temizle"
+        accessibilityHint="Silmeden önce onay ister"
+        accessibilityState={{disabled: bos}}
+        onPress={() => gecmisTemizleOnayla(dispatch)}>
+        <Text style={styles.clearText}>Geçmişi Temizle</Text>
+      </Pressable>
     </View>
   );
 }
@@ -45,4 +59,13 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   text: {fontSize: 24, color: colors.text},
+  clear: {
+    ...touchTarget,
+    backgroundColor: colors.error,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 8,
+  },
+  disabled: {opacity: 0.5},
+  clearText: {...typography.button, color: colors.text},
 });

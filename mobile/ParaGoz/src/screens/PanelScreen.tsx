@@ -1,13 +1,22 @@
 import React from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
 import {colors, spacing, touchTarget, typography} from '../theme';
+import type {KolDurum} from '../services/sozlesme';
+import {useStore} from '../store';
 
-// Sahte veri (F03/F04'te gerçek durumla değişecek)
-const baglanti = 'Bağlı';
-const sonBanknot = 50;
-const kolDurumu = 'Beklemede';
+const KOL_ETIKETI: Record<KolDurum, string> = {
+  hazir: 'Hazır',
+  mesgul: 'Meşgul',
+  bitti: 'Bitti',
+  hata: 'Hata',
+  durdu: 'Durdu',
+};
 
 export default function PanelScreen() {
+  const {state} = useStore();
+  const baglanti = state.bagli ? 'Bağlı' : 'Bağlı değil';
+  const sonBanknot = state.gecmis[0]?.deger;
+  const kolDurumu = state.kolDurumu ? KOL_ETIKETI[state.kolDurumu] : 'Bilinmiyor';
   return (
     <View style={styles.container}>
       <Text style={typography.body} accessibilityLabel={`Bağlantı durumu: ${baglanti}`}>
@@ -16,9 +25,11 @@ export default function PanelScreen() {
       <Text style={styles.label}>Son banknot</Text>
       <Text
         style={styles.value}
-        accessibilityLabel={`Son tanınan banknot: ${sonBanknot} lira`}
+        accessibilityLabel={
+          sonBanknot ? `Son tanınan banknot: ${sonBanknot} lira` : 'Henüz banknot tanınmadı'
+        }
         accessibilityLiveRegion="polite">
-        {sonBanknot} TL
+        {sonBanknot ? `${sonBanknot} TL` : '—'}
       </Text>
       <Text style={typography.body} accessibilityLabel={`Kol durumu: ${kolDurumu}`}>
         Kol: {kolDurumu}
