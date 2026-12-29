@@ -1,9 +1,9 @@
 ﻿# Durum
-Sıradaki: F02
+Sıradaki: F03
 
 - [x] F00 Kurulum
 - [x] F01 React Native iskeleti
-- [ ] F02 Ekranlar ve gezinme
+- [x] F02 Ekranlar ve gezinme
 - [ ] F03 Durum ve kayıt
 - [ ] F04 Mobil MQTT
 - [ ] F05 Donanımsız uçtan uca
@@ -21,3 +21,6 @@ Sıradaki: F02
 - F01: RN iskeleti (mobile/ParaGoz), src klasörleri, tema ve sozlesme.ts hazır.
 - gradlew assembleDebug başarılı; npm run android ile telefonda (MIUI) açıldı.
 - Not: MIUI otomatik açmayı engelledi, adb shell am start -n com.paragoz/.MainActivity ile açıldı.
+- F02: React Navigation 7 ile Panel, Geçmiş, Ayarlar sekmeleri (src/screens) eklendi.
+- Ekranlar sahte veriyle çalışıyor; Durdur butonu ve Ayarlar alanları henüz işlevsiz.
+- Fiziksel telefonda gezinme ve TalkBack etiketleri test edildi; live region değer değişince okur.
