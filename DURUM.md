@@ -1,11 +1,11 @@
 ﻿# Durum
-Sıradaki: F04
+Sıradaki: F05
 
 - [x] F00 Kurulum
 - [x] F01 React Native iskeleti
 - [x] F02 Ekranlar ve gezinme
 - [x] F03 Durum ve kayıt
-- [ ] F04 Mobil MQTT
+- [x] F04 Mobil MQTT
 - [ ] F05 Donanımsız uçtan uca
 - [ ] F06 Veri toplama
 - [ ] F07 Model eğitimi
@@ -27,3 +27,6 @@ Sıradaki: F04
 - F03: Context + reducer store (src/store); geçmiş (son 100) ve ayarlar AsyncStorage 3 ile kalıcı, temizleme onaylı.
 - src/store/kayit.ts içindeki geçici örnek geçmiş F04'te kaldırılmalı; bagli/kolDurumu MQTT ile güncellenecek.
 - Fiziksel telefonda kalıcılık ve temizleme test edildi; derleme: gradlew app:installDebug --no-daemon --max-workers=2.
+- F04: mqtt 5 ile src/services/mqtt.ts (baglan, aboneOl, yayinla, baglantiyiKes); polyfill gerekmedi, usesCleartextTraffic=true.
+- Store, Ayarlar'daki IP:port'a bağlanıp bagli'yi günceller; örnek geçmiş kaldırıldı. kolDurumu ve olaylar F05'te bağlanacak.
+- Fiziksel telefonda bağlantı ve yeniden bağlanma test edildi; telefon ve PC aynı Wi-Fi'de olmalı (mobil erişim noktası kullanıldı).

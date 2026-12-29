@@ -7,6 +7,7 @@ import React, {
   type Dispatch,
   type ReactNode,
 } from 'react';
+import { baglan, baglantiyiKes } from '../services/mqtt';
 import { ayarlarKaydet, gecmisKaydet, veriYukle } from './kayit';
 import { baslangicDurumu, reducer, type Action, type State } from './reducer';
 
@@ -42,6 +43,22 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       ayarlarKaydet(ayarlar);
     }
   }, [yuklendi, ayarlar]);
+
+  const { ip, port } = ayarlar;
+  useEffect(() => {
+    if (!yuklendi) {
+      return;
+    }
+    // Yazma bitene kadar bekle.
+    const zamanlayici = setTimeout(() => {
+      baglan(ip, port, bagli => dispatch({ type: 'BAGLANTI', bagli }));
+    }, 800);
+    return () => {
+      clearTimeout(zamanlayici);
+      baglantiyiKes();
+      dispatch({ type: 'BAGLANTI', bagli: false });
+    };
+  }, [yuklendi, ip, port]);
 
   if (!yuklendi) {
     return null;
